@@ -66,7 +66,10 @@ struct GGCAT {
             return;
         }
 
-        constexpr bool forward_only = false;
+        // PanAntiviralTherapeutics: forward strand only, so selected k-mers
+        // match the genome FASTA in forward orientation. Antisense design is
+        // strand-specific; see panantiviral/README.md.
+        constexpr bool forward_only = true;
         constexpr bool output_color_sets = true;
         constexpr size_t min_multiplicity = 1;
         m_instance->build_graph_from_files(
