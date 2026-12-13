@@ -21,6 +21,7 @@
 #include "kmer_conservation.cpp"
 #include "kmer_matches.cpp"
 #include "color_set_union.cpp"
+#include "color_profiles.cpp"
 
 int help(char* arg0) {
     std::cout << "== Fulgor: a colored de Bruijn graph index"
@@ -47,6 +48,7 @@ int help(char* arg0) {
               << "  kmer-matches       print positive kmers per query and number of kmer matches "
                  "per color\n"
               << "  color-set-union    unite the color sets of each given group of color-set ids\n"
+              << "  color-profiles     fingerprint each reference by which color sets hold it\n"
               << std::endl;
 
     std::cout
@@ -84,6 +86,8 @@ int main(int argc, char** argv) {
         return kmer_conservation(argc - 1, argv + 1);
     } else if (tool == "color-set-union") {
         return color_set_union(argc - 1, argv + 1);
+    } else if (tool == "color-profiles") {
+        return color_profiles(argc - 1, argv + 1);
     } else if (tool == "kmer-matches") {
         return kmer_matches(argc - 1, argv + 1);
     } else if (tool == "check") {
